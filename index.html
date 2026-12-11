@@ -197,6 +197,26 @@
     flex-shrink: 0;
   }
 
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-blog {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-sub);
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
   .top-call {
     display: inline-flex;
     align-items: center;
@@ -308,6 +328,64 @@
     font-weight: 400;
   }
   .section-head span { font-size: 13px; color: var(--ink-muted); }
+  .section-more {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--flame);
+    white-space: nowrap;
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .post-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .post-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .post-card .cat {
+    font-weight: 700;
+    color: var(--flame);
+    background: var(--flame-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .post-card h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .post-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .post-card .more {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--flame);
+  }
 
   .grid-2x2 {
     display: grid;
@@ -469,7 +547,10 @@
         </div>
         <span>금강가스</span>
       </div>
-      <a class="top-call mono" href="tel:063-453-6534">📞 063-453-6534</a>
+      <div class="top-nav">
+        <a class="top-blog" href="posts/index.html">📝 소식 · 블로그</a>
+        <a class="top-call mono" href="tel:063-453-6534">📞 063-453-6534</a>
+      </div>
     </div>
   </header>
 
@@ -549,6 +630,29 @@
             <span class="pill">누출 점검</span>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="section-head">
+        <h2>최근 소식 · 블로그</h2>
+        <a class="section-more" href="posts/index.html">전체 글 보기 →</a>
+      </div>
+      <div class="post-grid">
+        <!-- BLOG_POSTS:START -->
+        <a class="post-card" href="posts/2026-12-11-2.html">
+          <div class="meta"><span class="cat">배관 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
+          <h3>군산 보일러 배관·가스 배관 시공, 노후 배관 점검은 금강가스에서</h3>
+          <p>난방과 온수 사용이 늘어나는 계절, 보일러·가스 배관 점검 문의가 많아집니다. 신규 배관 시공부터 노후 배관 교체, 누출 점검까지 현장에 맞춰 안내해 드립니다.</p>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <a class="post-card" href="posts/2026-12-11-1.html">
+          <div class="meta"><span class="cat">LPG 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
+          <h3>군산 LPG 소형저장탱크 설치부터 공급까지, 금강가스가 직접 시공합니다</h3>
+          <p>식당·급식소·공장처럼 가스 사용량이 많은 곳은 LPG 소형저장탱크로 관리가 훨씬 편해집니다. 규격 상담부터 설치, 정기 충전, 안전 점검까지 금강가스가 한 번에 진행합니다.</p>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <!-- BLOG_POSTS:END -->
       </div>
     </section>
 

@@ -1,0 +1,392 @@
+/* 금강가스 소식 · 블로그 — 홈페이지와 같은 색·서체를 쓰는 글 페이지 스타일 */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --ink: #111827;
+  --ink-sub: #4b5563;
+  --ink-muted: #6b7280;
+  --navy: #14213d;
+  --flame: #e85d22;
+  --flame-soft: rgba(232, 93, 34, 0.1);
+  --border: #e5e7eb;
+  --shadow: 0 10px 28px rgba(17, 24, 39, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #151e31;
+    --surface-alt: #1e293b;
+    --ink: #f3f4f6;
+    --ink-sub: #cbd5e1;
+    --ink-muted: #94a3b8;
+    --navy: #1e293b;
+    --flame: #ff783d;
+    --flame-soft: rgba(255, 120, 61, 0.14);
+    --border: #263349;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  .topbar { background: rgba(11, 17, 32, 0.86); }
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--flame-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.top-nav { display: flex; align-items: center; gap: 8px; }
+
+.top-blog {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.top-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--flame);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mono { font-variant-numeric: tabular-nums; }
+
+/* ---- breadcrumb ---- */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.crumbs a { color: var(--ink-sub); }
+.crumbs .cur { color: var(--ink-muted); }
+
+/* ---- article ---- */
+.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 22px 26px;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 720px) {
+  .post { padding: 40px 40px 34px; }
+}
+
+.post-head { margin-bottom: 22px; }
+
+.cat {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--flame);
+  background: var(--flame-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.post-head h1 {
+  margin: 0 0 12px;
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 4.6vw, 33px);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.post-summary {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--flame);
+  background: var(--surface-alt);
+  border-radius: 0 12px 12px 0;
+  font-size: 15px;
+  color: var(--ink-sub);
+  word-break: keep-all;
+}
+
+.post-body { font-size: 16px; color: var(--ink-sub); }
+.post-body p { margin: 0 0 18px; word-break: keep-all; }
+.post-body strong { color: var(--ink); }
+
+.post-body ul {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.post-body ul li {
+  position: relative;
+  padding: 12px 14px 12px 40px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  font-size: 15px;
+  word-break: keep-all;
+}
+.post-body ul li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--flame);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 24px;
+}
+.tags span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* ---- CTA ---- */
+.cta {
+  border: 1px solid rgba(232, 93, 34, 0.25);
+  background: var(--flame-soft);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 6px 0 22px;
+}
+.cta strong {
+  display: block;
+  font-size: 15px;
+  color: var(--flame);
+  margin-bottom: 4px;
+}
+.cta p { margin: 0 0 14px; font-size: 14px; color: var(--ink-sub); word-break: keep-all; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-primary { background: var(--flame); border-color: var(--flame); color: #fff; }
+.btn-blue { background: #1e40af; border-color: #1e40af; color: #fff; }
+
+/* ---- prev / next ---- */
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@media (min-width: 720px) {
+  .post-nav { grid-template-columns: repeat(2, 1fr); }
+}
+.post-nav a {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+}
+.post-nav .label { font-size: 12px; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+.post-nav .title { font-size: 14px; font-weight: 700; word-break: keep-all; }
+.post-nav .empty { opacity: 0; }
+
+/* ---- list page ---- */
+.page-head {
+  background: linear-gradient(135deg, #14213d 0%, #1f325c 60%, #2a3f6e 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: var(--shadow);
+}
+.page-head .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 600;
+  color: #fed7aa;
+  margin-bottom: 12px;
+}
+.page-head h1 {
+  margin: 0 0 8px;
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.24;
+}
+.page-head p { margin: 0; font-size: 14.5px; color: rgba(255, 255, 255, 0.86); word-break: keep-all; }
+
+.list-sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 2px 2px 0;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .post-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.post-card .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.post-card .cat { margin: 0; }
+.post-card h3 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  line-height: 1.42;
+  word-break: keep-all;
+}
+.post-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-sub);
+  word-break: keep-all;
+}
+.post-card .more {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--flame);
+}
+
+footer {
+  margin-top: 8px;
+  padding: 18px 4px 0;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+footer a { color: var(--ink-sub); text-decoration: underline; }
