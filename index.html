@@ -219,14 +219,6 @@
   }
   .top-blog-short { display: none; }
 
-  @media (max-width: 600px) {
-    .topbar-inner { padding: 10px 14px; gap: 8px; }
-    .brand { font-size: 20px; }
-    .top-blog { padding: 8px 10px; }
-    .top-blog-long { display: none; }
-    .top-blog-short { display: inline; }
-    .top-call { font-size: 12px; padding: 8px 11px; }
-  }
 
   .top-call {
     display: inline-flex;
@@ -239,6 +231,15 @@
     font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 10px 14px; gap: 8px; }
+    .brand { font-size: 20px; }
+    .top-blog { padding: 8px 10px; }
+    .top-blog-long { display: none; }
+    .top-blog-short { display: inline; }
+    .top-call { font-size: 12px; padding: 8px 11px; }
   }
 
   .container {
