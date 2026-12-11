@@ -33,6 +33,13 @@
     "latitude": 35.990003,
     "longitude": 126.791410
   },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "description": "월~토 영업 (일요일 휴무)"
+    }
+  ],
   "areaServed": ["군산시", "성산면", "동군산", "나포면", "임피면", "서수면", "개정면"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -333,6 +340,13 @@
     border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
+  .hero-note {
+    margin: 16px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
   .section-head {
     display: flex;
     align-items: baseline;
@@ -583,6 +597,7 @@
         <a class="btn btn-primary" href="tel:010-6662-6534" style="background:#1e40af;">📱 휴대폰 010-6662-6534</a>
         <a class="btn btn-ghost" href="#location">📍 오시는 길 보기</a>
       </div>
+      <p class="hero-note">🕘 운영시간 · 월~토 영업 (일요일 휴무)</p>
     </section>
 
     <section>
@@ -736,6 +751,10 @@
             <span class="info-val mono"><a href="tel:063-453-6534" style="color:var(--flame);">063-453-6534</a> · <a href="tel:010-6662-6534" style="color:var(--flame);">010-6662-6534</a></span>
           </div>
           <div class="info-item">
+            <span class="info-label">운영시간</span>
+            <span class="info-val">월~토 영업 · <strong style="color:var(--flame);">일요일 휴무</strong></span>
+          </div>
+          <div class="info-item">
             <span class="info-label">주소</span>
             <span class="info-val">전북특별자치도 군산시 성산면 동군산로 93-7</span>
           </div>
@@ -743,7 +762,7 @@
 
         <div class="callout">
           <strong>LPG 배달 · 소형저장탱크 · 배관 시공 상담</strong>
-          전화(<a href="tel:063-453-6534" class="mono" style="text-decoration:underline;">063-453-6534</a> / <a href="tel:010-6662-6534" class="mono" style="text-decoration:underline;">010-6662-6534</a>)로 위치와 필요하신 내용을 말씀해 주시면 빠르게 안내해 드립니다.
+          전화(<a href="tel:063-453-6534" class="mono" style="text-decoration:underline;">063-453-6534</a> / <a href="tel:010-6662-6534" class="mono" style="text-decoration:underline;">010-6662-6534</a>)로 위치와 필요하신 내용을 말씀해 주시면 빠르게 안내해 드립니다. 운영시간은 <strong>월~토</strong>이며 <strong>일요일은 휴무</strong>입니다.
         </div>
       </div>
     </section>
@@ -751,6 +770,7 @@
     <footer>
       <div><strong>금강가스</strong> · 사업자등록번호 401-01-93602</div>
       <div>전북특별자치도 군산시 성산면 동군산로 93-7 · TEL 063-453-6534 · HP 010-6662-6534</div>
+      <div>운영시간 월~토 영업 · 일요일 휴무</div>
     </footer>
   </main>
 </body>
