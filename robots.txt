@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chea6688-cpu.github.io/geumgang-gas/sitemap.xml
