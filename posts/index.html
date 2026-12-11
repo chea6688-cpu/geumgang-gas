@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://chea6688-cpu.github.io/geumgang-gas/posts/index.html">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="blog.css?v=53945246">
+<link rel="stylesheet" href="blog.css?v=8edf9933">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,23 +77,36 @@
     </section>
 
     <div class="list-sort">
-      <span>전체 글 <strong>2</strong>편</span>
+      <span><strong id="post-count">2</strong>편의 글</span>
       <span>최신 글부터</span>
     </div>
 
-    <div class="post-grid">
-        <a class="post-card" href="./2026-12-11-2.html">
-          <div class="meta"><span class="cat">배관 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
+    <nav class="cat-filter" id="cat-filter" aria-label="카테고리별 보기">
+      <button type="button" class="cat-chip is-active" data-filter="all" data-note="아직 등록된 글이 없습니다." aria-pressed="true">전체<span class="n">2</span></button>
+      <button type="button" class="cat-chip" data-filter="lpg" data-note="‘LPG 시공’ 글이 아직 없습니다. 곧 새 소식으로 채워 드릴게요." aria-pressed="false">LPG 시공<span class="n">1</span></button>
+      <button type="button" class="cat-chip" data-filter="pipe" data-note="‘배관 시공’ 글이 아직 없습니다. 곧 새 소식으로 채워 드릴게요." aria-pressed="false">배관 시공<span class="n">1</span></button>
+      <button type="button" class="cat-chip" data-filter="daily" data-note="‘금강가스 일상’ 글이 아직 없습니다. 곧 새 소식으로 채워 드릴게요." aria-pressed="false">금강가스 일상<span class="n">0</span></button>
+      <button type="button" class="cat-chip" data-filter="food" data-note="군산 맛집 글은 준비 중입니다. 금강가스가 다녀온 군산 맛집 후기를 사진과 함께 곧 올려 드릴게요." aria-pressed="false">군산 맛집<span class="n">0</span></button>
+    </nav>
+
+    <div class="post-grid" id="post-grid">
+        <a class="post-card" href="./2026-12-11-2.html" data-cat="pipe">
+          <div class="meta"><span class="cat" data-cat="pipe">배관 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
           <h3>군산 보일러 배관·가스 배관 시공, 노후 배관 점검은 금강가스에서</h3>
           <p>난방과 온수 사용이 늘어나는 계절, 보일러·가스 배관 점검 문의가 많아집니다. 신규 배관 시공부터 노후 배관 교체, 누출 점검까지 현장에 맞춰 안내해 드립니다.</p>
           <span class="more">글 읽기 →</span>
         </a>
-        <a class="post-card" href="./2026-12-11-1.html">
-          <div class="meta"><span class="cat">LPG 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
+        <a class="post-card" href="./2026-12-11-1.html" data-cat="lpg">
+          <div class="meta"><span class="cat" data-cat="lpg">LPG 시공</span><time datetime="2026-12-11">2026.12.11</time></div>
           <h3>군산 LPG 소형저장탱크 설치부터 공급까지, 금강가스가 직접 시공합니다</h3>
           <p>식당·급식소·공장처럼 가스 사용량이 많은 곳은 LPG 소형저장탱크로 관리가 훨씬 편해집니다. 규격 상담부터 설치, 정기 충전, 안전 점검까지 금강가스가 한 번에 진행합니다.</p>
           <span class="more">글 읽기 →</span>
         </a>
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <strong>아직 준비 중인 카테고리입니다</strong>
+      <p id="empty-note">곧 새 소식으로 채워 드릴게요.</p>
     </div>
 
     <footer>
@@ -103,5 +116,52 @@
       <div><a href="./index.html">소식 · 블로그 전체 보기</a></div>
     </footer>
   </main>
+  <script>
+  (function () {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('#cat-filter .cat-chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#post-grid .post-card'));
+    var countEl = document.getElementById('post-count');
+    var emptyEl = document.getElementById('empty-state');
+    var noteEl = document.getElementById('empty-note');
+    if (!chips.length) return;
+
+    function apply(key, remember) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var on = key === 'all' || card.getAttribute('data-cat') === key;
+        card.hidden = !on;
+        if (on) shown += 1;
+      });
+      var note = '';
+      chips.forEach(function (chip) {
+        var active = chip.getAttribute('data-filter') === key;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) note = chip.getAttribute('data-note') || '';
+      });
+      if (countEl) countEl.textContent = String(shown);
+      if (emptyEl) {
+        emptyEl.hidden = shown !== 0;
+        if (noteEl) noteEl.textContent = note;
+      }
+      if (remember) {
+        try {
+          if (key === 'all') history.replaceState(null, '', location.pathname + location.search);
+          else history.replaceState(null, '', '#' + key);
+        } catch (e) {}
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        apply(chip.getAttribute('data-filter'), true);
+      });
+    });
+
+    var initial = (location.hash || '').replace('#', '');
+    var known = chips.some(function (chip) { return chip.getAttribute('data-filter') === initial; });
+    if (initial && known) apply(initial, false);
+  })();
+  </script>
 </body>
 </html>
