@@ -175,6 +175,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
   }
 
@@ -215,6 +216,16 @@
     font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
+  }
+  .top-blog-short { display: none; }
+
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 10px 14px; gap: 8px; }
+    .brand { font-size: 20px; }
+    .top-blog { padding: 8px 10px; }
+    .top-blog-long { display: none; }
+    .top-blog-short { display: inline; }
+    .top-call { font-size: 12px; padding: 8px 11px; }
   }
 
   .top-call {
@@ -548,7 +559,7 @@
         <span>금강가스</span>
       </div>
       <div class="top-nav">
-        <a class="top-blog" href="posts/index.html">📝 소식 · 블로그</a>
+        <a class="top-blog" href="posts/index.html">📝 <span class="top-blog-long">소식 · 블로그</span><span class="top-blog-short">블로그</span></a>
         <a class="top-call mono" href="tel:063-453-6534">📞 063-453-6534</a>
       </div>
     </div>
