@@ -242,6 +242,13 @@
     .top-call { font-size: 12px; padding: 8px 11px; }
   }
 
+  @media (max-width: 430px) {
+    .brand { font-size: 18px; }
+    .brand-badge { width: 30px; height: 30px; }
+    .top-blog { padding: 8px 9px; }
+    .top-blog-ico { display: none; }
+  }
+
   .container {
     max-width: 1040px;
     margin: 0 auto;
@@ -560,7 +567,7 @@
         <span>금강가스</span>
       </div>
       <div class="top-nav">
-        <a class="top-blog" href="posts/index.html">📝 <span class="top-blog-long">소식 · 블로그</span><span class="top-blog-short">블로그</span></a>
+        <a class="top-blog" href="posts/index.html"><span class="top-blog-ico" aria-hidden="true">📝</span><span class="top-blog-long">소식 · 블로그</span><span class="top-blog-short">블로그</span></a>
         <a class="top-call mono" href="tel:063-453-6534">📞 063-453-6534</a>
       </div>
     </div>

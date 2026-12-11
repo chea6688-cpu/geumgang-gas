@@ -126,6 +126,13 @@ a { color: inherit; text-decoration: none; }
   .top-call { font-size: 12px; padding: 8px 11px; }
 }
 
+@media (max-width: 430px) {
+  .brand { font-size: 18px; }
+  .brand-badge { width: 30px; height: 30px; }
+  .top-blog { padding: 8px 9px; }
+  .top-blog-ico { display: none; }
+}
+
 .container {
   max-width: 1040px;
   margin: 0 auto;
